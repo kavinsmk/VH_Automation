@@ -142,6 +142,7 @@ public class PreauthCreation extends driverInstance {
 
     @Given("Enter Complaints and Duration")
     public void enterComplaintsAndDuration() {
+        //commit
         driver.findElement(By.name("presentingComplaints")).sendKeys("Fever");
         driver.findElement(By.name("ailmentDurationText")).sendKeys("0");
     }
