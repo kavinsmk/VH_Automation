@@ -1,0 +1,71 @@
+package Utils;
+
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+
+public class TestDataLoader {
+    
+    public static PolicyDetails loadPolicyDetails(String filePath){
+
+
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        try {
+
+            InputStream is = TestDataLoader.class.getClassLoader().getResourceAsStream("CorporatePolicyDetails.json");
+            if (is == null) {
+                throw new RuntimeException("File not found in classpath: CorporatePolicyDetails.json");
+            }
+
+//            return mapper.readValue(new File(filePath),PolicyDetails.class);
+            return mapper.readValue(is, PolicyDetails.class);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load test data from JSON file: " + filePath, e);
+        }
+    }
+
+    public static String productName;
+    public static String branch;
+    public static String GroupId;
+    public static String commission;
+    public static String type;
+    public static String networkType;
+    public static String refundCondition;
+
+
+    static {
+        try {
+
+            File jsonFile = new File("src/test/resources/CorporatePolicyDetails.json");
+
+            ObjectMapper mapper = new ObjectMapper();
+
+            JsonNode node = mapper.readTree(jsonFile);
+
+            String print = mapper.writeValueAsString(node);
+
+            JsonNode policyDetails = node.path("policyDetails");
+
+            productName = policyDetails.path("productName").asText();
+            branch = policyDetails.path("branch").asText();
+            GroupId = policyDetails.path("GroupId").asText();
+
+            commission = policyDetails.path("commission").asText();
+            type = policyDetails.path("type").asText();
+            networkType = policyDetails.path("networkType").asText();
+            refundCondition = policyDetails.path("refundCondition").asText();
+
+
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load test data from JSON file", e);
+        }
+    }
+
+
+}

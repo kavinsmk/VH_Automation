@@ -1,0 +1,23 @@
+{
+  "policyDetails": {
+    "productName" : "Policy auto generation",
+    "branch" : "12 Walk Mall",
+    "GroupId" : "N0001",
+
+
+    "totalMembers": "100",
+    "commission": "5",
+    "type":"Direct",
+    "networkType": "Elite",
+    "refundCondition": "Refundable",
+    "creditNoteDuration": "Monthly",
+    "maternityMin": "25",
+    "maternityMax": "40",
+    "tpaFees": "500",
+    "adminCost": "150",
+    "assistAmerica": "200",
+    "premiumCharges": "300",
+    "policyFees": "250"
+
+  }
+}
