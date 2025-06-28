@@ -24,7 +24,7 @@ Feature: Corporate policy Creation
       And Enter Dhamani Fees Insurance Levy Emergency Treatment Fees for Visitors VAT
       And Enter Policy fees
       When User click on Save in policy details screen
-      Then All details should be saved
+      Then All details should be saved  
 
 
 
