@@ -6,11 +6,12 @@ import cucumber.api.testng.AbstractTestNGCucumberTests;
 import gherkin.ast.Feature;
 
 @CucumberOptions(
-features = "src/test/java/Features/ProviderLogin",
+features = "src/test/java/Features/Vings",
         dryRun = false,
         snippets = SnippetType.CAMELCASE,
         monochrome = true,
         glue = {"Steps","Hooks"},
+        tags = "@Sanity",
         plugin =  "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
 
 )
