@@ -1,4 +1,6 @@
 Feature: Login Vings Application
+
+  @Sanity
   Scenario: Login to the application
 
     Given User lands on Login page

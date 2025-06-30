@@ -7,6 +7,7 @@ import Utils.TestDataLoader;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.apache.poi.ss.formula.functions.T;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -84,24 +85,31 @@ public class CorporatePolicy extends driverInstance {
         Sleep(100);
         driver.findElement(By.xpath("//button[contains(.,'Save')]")).click();
         waitForElementVisible("(//div[@class='Toastify']//div)[1]");
+        Sleep(1000);
+    }
+
+    @Given("Enter Pricing Quotation No")
+    public void enterPricingQuotationNo() {
+        enterData(By.id("pricingQuotationNo"),TestDataLoader.PricingQuotationNo);
     }
 
     @Given("Enter policy start date")
-    public void enterPolicyStartDate() {
-
+    public void enterPolicyStartDate() throws InterruptedException {
+        Sleep(500);
         driver.findElement(By.id("startDate")).sendKeys(Today);
     }
 
     @Given("Enter Policy issue date")
-    public void enterPolicyIssueDate() {
+    public void enterPolicyIssueDate() throws InterruptedException {
+        Sleep(200);
         driver.findElement(By.id("issueDate")).sendKeys(Today);
     }
 
     @Given("Select Source of Business")
     public void selectSourceOfBusiness() {
         By PolicyType = By.id("lineOfBussiness");
-        Assert.fail();
-
+        String BusinessType = TestDataLoader.businessType;
+        selectByVisibleText(PolicyType,BusinessType);
     }
 
     @Given("Enter Intermediary Commission")
@@ -112,7 +120,7 @@ public class CorporatePolicy extends driverInstance {
 
     @Given("Select Policy Network type")
     public void selectPolicyNetworkType() {
-        By locator = By.xpath("//select[contains(.,'Select from ListEliteUltimateClassicPremium')]");
+        By locator = By.xpath("//select[@name='productNetworkType']");
         String network = TestDataLoader.networkType;
         selectByVisibleText(locator,network);
     }
@@ -120,8 +128,8 @@ public class CorporatePolicy extends driverInstance {
     @Given("Enter Basic Health premium")
     public void enterBasicHealthPremium() throws InterruptedException {
         Sleep(500);
-        element = driver.findElement(By.xpath("(//input[@type='Text']/following-sibling::span)[1]"));
-        scrollToElement(element);
+        element = driver.findElement(By.xpath("//input[@id='premiumDetails']"));
+//        scrollToElement(element);
         Sleep(500);
         driver.findElement(By.xpath("(//input[@type='Text']/following-sibling::span)[1]")).click();
 
@@ -140,7 +148,11 @@ public class CorporatePolicy extends driverInstance {
         driver.findElement(By.xpath("(//button[@type='submit'])[2]")).click();
         Thread.sleep(2000);
         //Clicking close button
+        element = driver.findElement(By.xpath("//button[contains(.,'Close')]"));
+        scrollToElement(element);
+        Sleep(400);
         driver.findElement(By.xpath("//button[contains(.,'Close')]")).click();
+        Sleep(600);
         driver.findElement(By.xpath("//button[@aria-label='close']")).click();
     }
 
@@ -161,12 +173,15 @@ public class CorporatePolicy extends driverInstance {
         driver.findElement(By.id("check")).click();
         driver.findElement(By.xpath("(//button[@type='submit'])[2]")).click();
         Thread.sleep(2000);
+        element = driver.findElement(By.xpath("//button[contains(.,'Close')]"));
+        scrollToElement(element);
         driver.findElement(By.xpath("//button[contains(.,'Close')]")).click();
+        Sleep(600);
         driver.findElement(By.xpath("//button[@aria-label='close']")).click();
     }
 
-    @Given("Enter All Premium details")
-    public void enterAllPremiumDetails() {
+    @Given("Enter All Premium")
+    public void enterAllPremium() {
         By locator = By.xpath("//input[@id='matPremium']");
         enterData(locator,"100");
         driver.findElement(By.xpath("//input[@id='dentalPremium']")).sendKeys("100");
@@ -180,24 +195,28 @@ public class CorporatePolicy extends driverInstance {
     @Given("Select Refund condition")
     public void selectRefundCondition() {
         By locator = By.id("logicType");
-//        selectByVisibleText(locator,data.refundCondition);
+        String refundCondition = TestDataLoader.refundCondition;
+        selectByVisibleText(locator,refundCondition);
     }
 
     @Given("Select Credit note duration")
     public void selectCreditNoteDuration() {
         By locator = By.id("creditGeneration");
-//        selectByVisibleText(locator,data.creditNoteDuration);
+        String CreditNote = TestDataLoader.creditNoteDuration;
+        selectByVisibleText(locator,CreditNote);
+        String duration = "0";
+        enterData(By.xpath("//input[@id='creditGenerationOth']"),duration);
     }
 
     @Given("Enter Maternity age band")
     public void enterMaternityAgeBand() {
-//        driver.findElement(By.id("maternityMinBand")).sendKeys(data.maternityMin);
-//        driver.findElement(By.id("maternityMaxBand")).sendKeys(data.maternityMax);
+        driver.findElement(By.id("maternityMinBand")).sendKeys(TestDataLoader.maternityMin);
+        driver.findElement(By.id("maternityMaxBand")).sendKeys(TestDataLoader.maternityMax);
     }
 
     @Given("Enter TPA fees")
     public void enterTPAFees() {
-//        driver.findElement(By.xpath("//input[@id='tpaFees']")).sendKeys(data.tpaFees);
+        driver.findElement(By.xpath("//input[@id='tpaFees']")).sendKeys(TestDataLoader.tpaFees);
     }
 
     @Given("Enter Administrative Cost")
@@ -209,7 +228,7 @@ public class CorporatePolicy extends driverInstance {
     public void enterAssistAmerica() {
         Select s = new Select(driver.findElement(By.id("americanAssist")));
         s.selectByIndex(0);
-//        driver.findElement(By.xpath("//input[@id='americanAssistAmt']")).sendKeys(data.assistAmerica);
+        driver.findElement(By.xpath("//input[@id='americanAssistAmt']")).sendKeys(TestDataLoader.assistAmerica);
     }
 
     @Given("Enter Dhamani Fees Insurance Levy Emergency Treatment Fees for Visitors VAT")
@@ -240,9 +259,12 @@ public class CorporatePolicy extends driverInstance {
 
     @When("User click on Save in policy details screen")
     public void userClickOnSaveInPolicyDetailsScreen() {
+
         element = driver.findElement(By.xpath("//button[@type='submit']"));
         scrollToElement(element);
-        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        waitForElementVisible("//button[@type='submit']");
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+//        driver.findElement(By.xpath("//button[@type='submit']")).click();
     }
 
     @Then("All details should be saved")
@@ -250,5 +272,14 @@ public class CorporatePolicy extends driverInstance {
         waitForElementVisible("//div[normalize-space(text())='Record added successfully!']");
         Reporter.log("Policy details saved successfully !!");
     }
+    @Given("enters to the policy details")
+    public void entersToThePolicyDetails() throws InterruptedException {
+        driver.findElement(By.id("sPolicyNumber")).sendKeys("%");
+        driver.findElement(By.id("sBatchNumber")).sendKeys("12-A1-28062025-00006");
 
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Sleep(1000);
+        driver.findElement(By.xpath("(//a[@class='link'])[3]")).click();
+
+    }
 }

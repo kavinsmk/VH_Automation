@@ -27,6 +27,7 @@ public class Login
     @Given("User lands on Login page")
     public void userLandsOnLoginPage() {
         driver.get("http://152.67.182.12:8080/Vidaltech/login");
+//        driver.get("http://tpa.almadinatakaful.com:8080/Vidaltech");
         driver.manage().window().maximize();
     }
 
@@ -41,8 +42,9 @@ public class Login
 
         driver.findElement(By.tagName("button")).click();
 
-        driver.findElement(By.xpath("//span[@class='nav-item logout-li']//div[1]"));
+
         try {
+            driver.findElement(By.xpath("//span[@class='nav-item logout-li']//div[1]"));
             wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//span[@class='nav-item logout-li']//div[1]")));
         } catch (Exception e) {
             driver.findElement(By.xpath("//button[normalize-space(text())='Logout']")).click();
