@@ -133,7 +133,7 @@ public class PreauthCreation extends driverInstance {
 
     @Given("Select doctor")
     public void selectDoctor() throws InterruptedException {
-        driver.findElement(By.id("clinicianName")).sendKeys("ALMAHAMAD");
+//        driver.findElement(By.id("clinicianName")).sendKeys("ALMAHAMAD");
         driver.findElement(By.id("clinicianName")).sendKeys("shilpa");
 
         Thread.sleep(500);
