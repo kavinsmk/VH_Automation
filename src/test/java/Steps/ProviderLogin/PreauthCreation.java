@@ -194,10 +194,11 @@ public class PreauthCreation extends driverInstance {
     @Then("Preauth should be created")
     public void preauthShouldBeCreated() throws InterruptedException, IOException {
          wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//strong[contains(text(),'')]")));
-        String preApprovalNo = driver.findElement(By.xpath("(//td[@class='formLabel']/strong)[3]"))
+        String preApprovalNo = driver.findElement(By.xpath("(//td[@class='formLabel']/strong)[2]"))
                 .getText()
                 .replaceAll("[^0-9]", "");  // Keeps only digits
         Reporter.log("Your Pre-Approval No: " + preApprovalNo,true);
+
         Properties props = new Properties();
         File file = new File(path);
 

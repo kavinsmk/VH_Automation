@@ -35,7 +35,7 @@
 <a href="#"><span class="badge badge-primary">Provider Login report</span></a>
 </li>
 <li class="m-r-10">
-<a href="#"><span class="badge badge-primary">Jun 30, 2025 16:20:26</span></a>
+<a href="#"><span class="badge badge-primary">Jul 08, 2025 18:56:43</span></a>
 </li>
 </ul>
 </div>
@@ -76,6 +76,7 @@
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
 <ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
 <a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
 <div class="dropdown-divider"></div>
 <a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
@@ -90,27 +91,27 @@
 </ul>
 </div>    <div class="test-list-wrapper scrollable">
       <ul class="test-list-item">
-        <li class="test-item"  status="fail" test-id="1"
+        <li class="test-item"  status="pass" test-id="1"
           author=""
           tag=""
           device="">
-          <div class="status-avatar fail-bg">
-            <i class="fa fa-times text-white"></i>
+          <div class="status-avatar pass-bg">
+            <i class="fa fa-check text-white"></i>
           </div>
           <div class="test-detail">
             <span class="meta text-white badge badge-sm"></span>
             <p class="name">Login Vings Application</p>
-            <p class="text-sm"><span>16:20:28 pm</span> / <span>32.945 secs</span></p>
+            <p class="text-sm"><span>18:56:44 pm</span> / <span>41.844 secs</span></p>
           </div>
           <div class="test-contents d-none">
 <div class="detail-head">
 <div class="p-v-10">
 <div class="info">
 <div class='float-right'><span class='badge badge-default'>#test-id=1</span></div>
-<h5 class="test-status text-fail">Login Vings Application</h5>
-<span class='badge badge-success'>06.30.2025 16:20:28</span>
-<span class='badge badge-danger'>06.30.2025 16:21:01</span>
-<span class='badge badge-default'>32.945 secs</span>
+<h5 class="test-status text-pass">Login Vings Application</h5>
+<span class='badge badge-success'>07.08.2025 18:56:44</span>
+<span class='badge badge-danger'>07.08.2025 18:57:26</span>
+<span class='badge badge-default'>41.844 secs</span>
 </div>
 </div>
 </div>
@@ -118,10 +119,10 @@
   <div class="card">
     <div class="card-header" role="tab">
       <div class="card-title">
-        <div class="node" id="2"><span class="badge log fail-bg mr-2">Fail</span>Login to the application</div>
+        <div class="node" id="2"><span class="badge log pass-bg mr-2">Pass</span>Login to the application</div>
       </div>
     </div>
-        <div class="">
+        <div class="collapse">
           <div class="card-body">
               <div class="step pass-bg" title="Login.userLandsOnLoginPage()">
                 <span>Given User lands on Login page</span>
@@ -133,41 +134,14 @@
       <div>
       </div>
               </div>
-              <div class="step fail-bg" title="Login.userClicksOnLoginButton()">
+              <div class="step pass-bg" title="Login.userClicksOnLoginButton()">
                 <span>When User clicks on Login button</span>
       <div>
-        <textarea disabled class="code-block">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//button[normalize-space(text())='Logout']"}
-  (Session info: chrome=137.0.7151.120)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.21.0', revision: '79ed462ef4'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '24.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [36a900186fe040476f65caf6901f6fc8, findElement {value=//button[normalize-space(text())='Logout'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.120, chrome: {chromedriverVersion: 137.0.7151.119 (e0ac9d12dff..., userDataDir: C:\Users\200174\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52181}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52181/devtoo..., se:cdpVersion: 137.0.7151.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 36a900186fe040476f65caf6901f6fc8
-	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
-	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:518)
-	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:355)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:349)
-	at Steps.Vings.Login.userClicksOnLoginButton(Login.java:50)
-	at ✽.User clicks on Login button(src\test\java\Features\Vings\1 LoginPage.feature:8)
-</textarea>
-      
       </div>
               </div>
-              <div class="step skip-bg" title="Login.userLandsOnHomePage()">
+              <div class="step pass-bg" title="Login.userLandsOnHomePage()">
                 <span>Then User lands on home page</span>
-      <div>Step skipped
+      <div>
       </div>
               </div>
           </div>
@@ -186,7 +160,7 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
           <div class="test-detail">
             <span class="meta text-white badge badge-sm"></span>
             <p class="name">Corporate policy Creation</p>
-            <p class="text-sm"><span>16:21:01 pm</span> / <span>17.435 secs</span></p>
+            <p class="text-sm"><span>18:57:26 pm</span> / <span>21.205 secs</span></p>
           </div>
           <div class="test-contents d-none">
 <div class="detail-head">
@@ -194,9 +168,9 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <div class="info">
 <div class='float-right'><span class='badge badge-default'>#test-id=9</span></div>
 <h5 class="test-status text-fail">Corporate policy Creation</h5>
-<span class='badge badge-success'>06.30.2025 16:21:01</span>
-<span class='badge badge-danger'>06.30.2025 16:21:19</span>
-<span class='badge badge-default'>17.435 secs</span>
+<span class='badge badge-success'>07.08.2025 18:57:26</span>
+<span class='badge badge-danger'>07.08.2025 18:57:47</span>
+<span class='badge badge-default'>21.205 secs</span>
 </div>
 </div>
 </div>
@@ -204,10 +178,10 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
   <div class="card">
     <div class="card-header" role="tab">
       <div class="card-title">
-        <div class="node" id="10"><span class="badge log pass-bg mr-2">Pass</span>Batch Entry Creation</div>
+        <div class="node" id="10"><span class="badge log fail-bg mr-2">Fail</span>Batch Entry Creation</div>
       </div>
     </div>
-        <div class="collapse">
+        <div class="">
           <div class="card-body">
               <div class="step pass-bg" title="CorporatePolicy.userNavigateToCorporatePolicyScreen()">
                 <span>Given User navigate to Corporate policy screen</span>
@@ -219,19 +193,30 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
       <div>
       </div>
               </div>
-              <div class="step pass-bg" title="CorporatePolicy.userSelectsProductBranchAndCategory()">
+              <div class="step fail-bg" title="CorporatePolicy.userSelectsProductBranchAndCategory()">
                 <span>And User Selects Product Branch and Category</span>
       <div>
+        <textarea disabled class="code-block">org.openqa.selenium.NoSuchElementException: Cannot locate option with text: policy auto generation
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '24.0.1'
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.Select.selectByVisibleText(Select.java:153)
+	at DriverInstance.driverInstance.selectByVisibleText(driverInstance.java:76)
+	at Steps.Vings.CorporatePolicy.userSelectsProductBranchAndCategory(CorporatePolicy.java:54)
+	at ✽.User Selects Product Branch and Category(src\test\java\Features\Vings\2_CorporatePolicy.feature:8)
+</textarea>
+      
       </div>
               </div>
-              <div class="step pass-bg" title="CorporatePolicy.userSelectsCorporate()">
+              <div class="step skip-bg" title="CorporatePolicy.userSelectsCorporate()">
                 <span>And User selects Corporate</span>
-      <div>
+      <div>Step skipped
       </div>
               </div>
-              <div class="step pass-bg" title="CorporatePolicy.UserClickOnThe1stSave()">
+              <div class="step skip-bg" title="CorporatePolicy.UserClickOnThe1stSave()">
                 <span>And User click on the 1st save</span>
-      <div>
+      <div>Step skipped
       </div>
               </div>
           </div>
@@ -245,48 +230,18 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
     </div>
         <div class="">
           <div class="card-body">
-              <div class="step pass-bg" title="CorporatePolicy.enterPricingQuotationNo()">
+              <div class="step fail-bg" title="CorporatePolicy.enterPricingQuotationNo()">
                 <span>Given Enter Pricing Quotation No</span>
       <div>
-      </div>
-              </div>
-              <div class="step pass-bg" title="CorporatePolicy.enterPolicyStartDate()">
-                <span>And Enter policy start date</span>
-      <div>
-      </div>
-              </div>
-              <div class="step pass-bg" title="CorporatePolicy.enterPolicyIssueDate()">
-                <span>And Enter Policy issue date</span>
-      <div>
-      </div>
-              </div>
-              <div class="step pass-bg" title="CorporatePolicy.selectSourceOfBusiness()">
-                <span>And Select Source of Business</span>
-      <div>
-      </div>
-              </div>
-              <div class="step pass-bg" title="CorporatePolicy.selectPolicyNetworkType()">
-                <span>And Select Policy Network type</span>
-      <div>
-      </div>
-              </div>
-              <div class="step pass-bg" title="CorporatePolicy.enterAllPremium()">
-                <span>And Enter All Premium</span>
-      <div>
-      </div>
-              </div>
-              <div class="step fail-bg" title="CorporatePolicy.enterBasicHealthPremium()">
-                <span>And Enter Basic Health premium</span>
-      <div>
-        <textarea disabled class="code-block">org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <span class="link-option">...</span> is not clickable at point (626, 214). Other element would receive the click: <div class="dropdown-checkbox_dropdownList__KyJVG">...</div>
+        <textarea disabled class="code-block">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#pricingQuotationNo"}
   (Session info: chrome=137.0.7151.120)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
 Build info: version: '4.21.0', revision: '79ed462ef4'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '24.0.1'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [36a900186fe040476f65caf6901f6fc8, clickElement {id=f.71E2A119EC6D5BB634EB255A07C3A931.d.6B4473E460B46194B256EB3C73EAD2F1.e.449}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.120, chrome: {chromedriverVersion: 137.0.7151.119 (e0ac9d12dff..., userDataDir: C:\Users\200174\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52181}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52181/devtoo..., se:cdpVersion: 137.0.7151.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (36a900186fe040476f65caf6901f6fc8)] -> xpath: //span[normalize-space(text())='Check All']]
-Session ID: 36a900186fe040476f65caf6901f6fc8
+Command: [b4208e21d5e260b321aaab17b54c4fdf, findElement {using=id, value=pricingQuotationNo}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.120, chrome: {chromedriverVersion: 137.0.7151.119 (e0ac9d12dff..., userDataDir: C:\Users\200174\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58430}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58430/devtoo..., se:cdpVersion: 137.0.7151.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: b4208e21d5e260b321aaab17b54c4fdf
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
@@ -297,12 +252,45 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
 	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:518)
-	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
-	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
-	at Steps.Vings.CorporatePolicy.enterBasicHealthPremium(CorporatePolicy.java:140)
-	at ✽.Enter Basic Health premium(src\test\java\Features\Vings\2 CorporatePolicy.feature:21)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:355)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:349)
+	at DriverInstance.driverInstance.enterData(driverInstance.java:81)
+	at Steps.Vings.CorporatePolicy.enterPricingQuotationNo(CorporatePolicy.java:93)
+	at ✽.Enter Pricing Quotation No(src\test\java\Features\Vings\2_CorporatePolicy.feature:15)
 </textarea>
       
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.enterPolicyStartDate()">
+                <span>And Enter policy start date</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.enterPolicyIssueDate()">
+                <span>And Enter Policy issue date</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.selectSourceOfBusiness()">
+                <span>And Select Source of Business</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.selectPolicyNetworkType()">
+                <span>And Select Policy Network type</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.enterAllPremium()">
+                <span>And Enter All Premium</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="CorporatePolicy.enterBasicHealthPremium()">
+                <span>And Enter Basic Health premium</span>
+      <div>Step skipped
       </div>
               </div>
               <div class="step skip-bg" title="CorporatePolicy.enterLoadingPremium()">
@@ -363,6 +351,37 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
           </div>
         </div>
   </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="39"><span class="badge log skip-bg mr-2">Skip</span>Member Creation</div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step skip-bg" >
+                <span>Given User navigates to Members screen</span>
+      <div>Step undefined
+      </div>
+              </div>
+              <div class="step skip-bg" >
+                <span>And User clicks on Add new member</span>
+      <div>Step undefined
+      </div>
+              </div>
+              <div class="step skip-bg" >
+                <span>And Use creates New employee</span>
+      <div>Step undefined
+      </div>
+              </div>
+              <div class="step skip-bg" >
+                <span>And User Adding a dependent</span>
+      <div>Step undefined
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
 </div>
           </div>
         </li>
@@ -388,7 +407,7 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <ul class="tools text-right">
 <li>
 <a href="#">
-<span class="badge badge-primary">2</span>
+<span class="badge badge-primary">1</span>
 </a>
 </li>
 </ul>
@@ -398,42 +417,8 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <li class="test-item">
 <div class="open-test">
 <div class="test-detail">
-<p class="name">org.openqa.selenium.ElementClickInterceptedException</p>
-<p class="duration text-sm">1 tests</p>
-</div>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>org.openqa.selenium.ElementClickInterceptedException</h4>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>16:21:16 pm</td>
-<td>
-<a href="#" class="linked" test-id='9' id='26'>And Enter Basic Health premium</a>
-<div class="">
-<span class="badge badge-default">Fill policy details</span>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="open-test">
-<div class="test-detail">
 <p class="name">org.openqa.selenium.NoSuchElementException</p>
-<p class="duration text-sm">1 tests</p>
+<p class="duration text-sm">2 tests</p>
 </div>
 </div>
 <div class="test-contents d-none">
@@ -451,11 +436,21 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <tbody>
 <tr>
 <td><span class="badge log fail-bg">Fail</span></td>
-<td>16:20:50 pm</td>
+<td>18:57:36 pm</td>
 <td>
-<a href="#" class="linked" test-id='1' id='6'>When User clicks on Login button</a>
+<a href="#" class="linked" test-id='9' id='14'>And User Selects Product Branch and Category</a>
 <div class="">
-<span class="badge badge-default">Login to the application</span>
+<span class="badge badge-default">Batch Entry Creation</span>
+</div>
+</td>
+</tr>
+<tr>
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>18:57:42 pm</td>
+<td>
+<a href="#" class="linked" test-id='9' id='20'>Given Enter Pricing Quotation No</a>
+<div class="">
+<span class="badge badge-default">Fill policy details</span>
 </div>
 </td>
 </tr>
@@ -512,9 +507,9 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </tr>
 </thead>
 <tbody>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>16:20:28 pm</td>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>18:56:44 pm</td>
 <td>
 <a href="#" class="linked" test-id='1' id='2'>Login to the application</a>
 <div class="">
@@ -522,9 +517,9 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </div>
 </td>
 </tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>16:21:01 pm</td>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>18:57:26 pm</td>
 <td>
 <a href="#" class="linked" test-id='9' id='10'>Batch Entry Creation</a>
 <div class="">
@@ -534,7 +529,7 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </tr>
 <tr class="tag-test-status" status="fail">
 <td><span class="badge log fail-bg">Fail</span></td>
-<td>16:21:12 pm</td>
+<td>18:57:42 pm</td>
 <td>
 <a href="#" class="linked" test-id='9' id='18'>Fill policy details</a>
 <div class="">
@@ -568,25 +563,25 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Started</p>
-<h3>Jun 30, 2025 16:20:26</h3>
+<h3>Jul 08, 2025 18:56:43</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Ended</p>
-<h3>Jun 30, 2025 16:21:19</h3>
+<h3>Jul 08, 2025 18:57:48</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-pass">Features Passed</p>
-<h3>0</h3>
+<h3>1</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-fail">Features Failed</p>
-<h3>2</h3>
+<h3>1</h3>
 </div></div>
 </div>
 </div>
@@ -602,12 +597,12 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='0%'>
-<b>0</b> features passed
+<div><small data-tooltip='50%'>
+<b>1</b> features passed
 </small>
 </div>
 <div>
-<small data-tooltip='100%'><b>2</b> features failed,
+<small data-tooltip='50%'><b>1</b> features failed,
 <b>0</b> skipped, <b data-tooltip='0%'>0</b> others
 </small>
 </div>
@@ -625,10 +620,10 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='33%'><b>1</b> scenarios passed</small></div>
+<div><small data-tooltip='25%'><b>1</b> scenarios passed</small></div>
 <div>
-<small data-tooltip='66%'><b>2</b> scenarios failed,
-<b>0</b> skipped, <b data-tooltip='%'>0</b> others
+<small data-tooltip='50%'><b>2</b> scenarios failed,
+<b>1</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
 </div>
@@ -645,10 +640,10 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='48%'><b>13</b> steps passed</small></div>
+<div><small data-tooltip='19%'><b>6</b> steps passed</small></div>
 <div>
-<small data-tooltip='7%'><b>2</b> steps failed,
-<b>12</b> skipped, <b data-tooltip='%'>0</b> others
+<small data-tooltip='6%'><b>2</b> steps failed,
+<b>23</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
 </div>
@@ -678,21 +673,21 @@ Session ID: 36a900186fe040476f65caf6901f6fc8
 <script>
 var statusGroup = {
 parentCount: 5,
-passParent: 0,
-failParent: 2,
+passParent: 1,
+failParent: 1,
 warningParent: 0,
 skipParent: 0,
 childCount: 5,
 passChild: 1,
 failChild: 2,
 warningChild: 0,
-skipChild: 0,
+skipChild: 1,
 infoChild: 0,
 grandChildCount: 5,
-passGrandChild: 13,
+passGrandChild: 6,
 failGrandChild: 2,
 warningGrandChild: 0,
-skipGrandChild: 12,
+skipGrandChild: 23,
 infoGrandChild: 0,
 eventsCount: 5,
 };

@@ -11,7 +11,7 @@ features = "src/test/java/Features/Vings",
         snippets = SnippetType.CAMELCASE,
         monochrome = true,
         glue = {"Steps","Hooks"},
-        tags = "@Sanity",
+//        tags = "@Sanity",
         plugin =  "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
 
 )
