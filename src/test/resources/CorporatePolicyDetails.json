@@ -1,14 +1,13 @@
 {
+"OmanDev": {
   "policyDetails": {
-    "productName" : "policy auto generation",
-    "branch" : "12 Walk Mall",
-    "GroupId" : "N0001",
-
-
+    "productName": "Policy auto generation",
+    "branch": "12 Walk Mall",
+    "GroupId": "N0001",
     "totalMembers": "100",
     "commission": "5",
-    "PricingQuotationNo" : "57",
-    "type":"Direct",
+    "PricingQuotationNo": "57",
+    "type": "Direct",
     "networkType": "Elite",
     "refundCondition": "Claim exists, refund balance",
     "creditNoteDuration": "Others",
@@ -19,6 +18,28 @@
     "assistAmerica": "200",
     "premiumCharges": "300",
     "policyFees": "250"
+  }
+},
+  "OmanUAT": {
+    "policyDetails": {
+      "productName" : "testproductpremium",
+      "branch" : "12 Walk Mall",
+      "GroupId" : "N0001",
 
+      "totalMembers": "100",
+      "commission": "5",
+      "PricingQuotationNo" : "57",
+      "type":"Direct",
+      "networkType": "Elite",
+      "refundCondition": "Claim exists, refund balance",
+      "creditNoteDuration": "Others",
+      "maternityMin": "25",
+      "maternityMax": "40",
+      "tpaFees": "10",
+      "adminCost": "150",
+      "assistAmerica": "200",
+      "premiumCharges": "300",
+      "policyFees": "250"
+    }
   }
 }

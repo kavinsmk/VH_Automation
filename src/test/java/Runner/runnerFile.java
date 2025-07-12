@@ -6,7 +6,7 @@ import cucumber.api.testng.AbstractTestNGCucumberTests;
 import gherkin.ast.Feature;
 
 @CucumberOptions(
-features = "src/test/java/Features/Vings",
+features = "src/test/java/Features/Vings/OmanDev",
         dryRun = false,
         snippets = SnippetType.CAMELCASE,
         monochrome = true,

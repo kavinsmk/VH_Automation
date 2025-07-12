@@ -1,5 +1,6 @@
 package Utils;
 
+import DriverInstance.driverInstance;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -7,21 +8,21 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-public class TestDataLoader {
-    
-    public static PolicyDetails loadPolicyDetails(String filePath){
+public class TestDataLoader extends driverInstance {
 
+    public static String Env = getEnv();
+
+
+    public static PolicyDetails loadPolicyDetails(String filePath){
 
 
         ObjectMapper mapper = new ObjectMapper();
 
         try {
-
             InputStream is = TestDataLoader.class.getClassLoader().getResourceAsStream("CorporatePolicyDetails.json");
             if (is == null) {
                 throw new RuntimeException("File not found in classpath: CorporatePolicyDetails.json");
             }
-
 //            return mapper.readValue(new File(filePath),PolicyDetails.class);
             return mapper.readValue(is, PolicyDetails.class);
         } catch (IOException e) {
@@ -57,7 +58,8 @@ public class TestDataLoader {
 
             String print = mapper.writeValueAsString(node);
 
-            JsonNode policyDetails = node.path("policyDetails");
+            JsonNode policyDetails = node.path(Env).path("policyDetails");
+//            JsonNode policyDetails = node.path("policyDetails");
 
             productName = policyDetails.path("productName").asText();
             branch = policyDetails.path("branch").asText();

@@ -24,7 +24,42 @@ public class driverInstance
     public String MemberId;
     public static String Today;
     public String Date;
+    public static String Env;
 
+    public static String getEnv() {
+        return Env;
+    }
+
+    public static void setEnv(String env) throws IOException {
+        //Save the Environment into properties file
+        Properties props = new Properties();
+        File file = new File(path);
+        Properties p1 = new Properties();
+        if (file.exists()) {
+            try (FileInputStream in = new FileInputStream(file)) {
+                props.load(in);
+            }
+        }
+        props.setProperty("Env", env);
+        // Save the Env in file (preserving other properties)
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            props.store(out,"");
+        }
+        //Save in variable
+        Env = env;
+    }
+
+
+    {
+        try{
+            Properties p1 = new Properties();
+            FileInputStream fin = new FileInputStream(path);
+            p1.load(fin);
+            MemberId = p1.getProperty("Env");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
 
