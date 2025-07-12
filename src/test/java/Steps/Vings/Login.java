@@ -1,5 +1,6 @@
 package Steps.Vings;
 
+import DriverInstance.driverInstance;
 import Hooks.Hooks;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -9,11 +10,17 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Properties;
 
 public class Login
 {
+    public static String path = driverInstance.path;
+    Properties props = new Properties();
+    File file = new File(path);
+
     private WebDriver driver = Hooks.getDriver(); // Get existing driver
     private WebDriverWait wait = Hooks.getWait(); // Get wait instance from Hooks
 
@@ -24,10 +31,20 @@ public class Login
         String Today = today.format(formatter);
     }
 
-    @Given("User lands on Login page")
-    public void userLandsOnLoginPage() {
+    @Given("User lands on Dev Login page")
+    public void userLandsOnDevLoginPage() throws IOException {
+        //Set Environment
+        driverInstance.setEnv("OmanDev");
+
         driver.get("http://152.67.182.12:8080/Vidaltech/login");
-//        driver.get("http://tpa.almadinatakaful.com:8080/Vidaltech");
+        driver.manage().window().maximize();
+    }
+
+    @Given("User lands on UAT Login page")
+    public void userLandsOnUATLoginPage() throws IOException {
+        //Set Environment
+        driverInstance.setEnv("OmanUAT");
+        driver.get("http://tpa.almadinatakaful.com:8080/Vidaltech");
         driver.manage().window().maximize();
     }
 
@@ -41,7 +58,6 @@ public class Login
     public void userClicksOnLoginButton() {
 
         driver.findElement(By.tagName("button")).click();
-
 
         try {
             driver.findElement(By.xpath("//span[@class='nav-item logout-li']//div[1]"));

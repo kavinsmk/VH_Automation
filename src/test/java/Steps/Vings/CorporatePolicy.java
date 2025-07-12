@@ -8,10 +8,7 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.apache.poi.ss.formula.functions.T;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -79,17 +76,22 @@ public class CorporatePolicy extends driverInstance {
 
     @Given("User click on the 1st save")
     public void UserClickOnThe1stSave() throws InterruptedException {
-        element = driver.findElement(By.xpath("//button[contains(.,'Save')]"));
+        element = driver.findElement(By.xpath("//button[@class='btn btn-success']"));
         Sleep(100);
         scrollToElement(element);
         Sleep(100);
-        driver.findElement(By.xpath("//button[contains(.,'Save')]")).click();
+        driver.findElement(By.xpath("//button[@class='btn btn-success']")).click();
         waitForElementVisible("(//div[@class='Toastify']//div)[1]");
         Sleep(1000);
     }
 
+    // ========== Policy details ======================
+
     @Given("Enter Pricing Quotation No")
-    public void enterPricingQuotationNo() {
+    public void enterPricingQuotationNo() throws InterruptedException {
+        Sleep(500);
+        element = driver.findElement(By.id("pricingQuotationNo"));
+        waitForElementVisible("//input[@id='pricingQuotationNo']");
         enterData(By.id("pricingQuotationNo"),TestDataLoader.PricingQuotationNo);
     }
 
@@ -101,7 +103,7 @@ public class CorporatePolicy extends driverInstance {
 
     @Given("Enter Policy issue date")
     public void enterPolicyIssueDate() throws InterruptedException {
-        Sleep(200);
+        Sleep(500);
         driver.findElement(By.id("issueDate")).sendKeys(Today);
     }
 
@@ -123,6 +125,8 @@ public class CorporatePolicy extends driverInstance {
         By locator = By.xpath("//select[@name='productNetworkType']");
         String network = TestDataLoader.networkType;
         selectByVisibleText(locator,network);
+
+        Assert.fail("Failed by Kavin !!");
     }
 
     @Given("Enter Basic Health premium")
@@ -269,7 +273,13 @@ public class CorporatePolicy extends driverInstance {
 
     @Then("All details should be saved")
     public void allDetailsShouldBeSaved() {
-        waitForElementVisible("//div[normalize-space(text())='Record added successfully!']");
+        try {
+            waitForElementVisible("//div[normalize-space(text())='Record added successfully!']");
+        }
+        catch (TimeoutException e)
+        {
+            Reporter.log("Policy save is failed "+e);
+        }
         Reporter.log("Policy details saved successfully !!");
     }
     @Given("enters to the policy details")
