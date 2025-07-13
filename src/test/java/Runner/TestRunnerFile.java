@@ -3,7 +3,6 @@ package Runner;
 import cucumber.api.CucumberOptions;
 import cucumber.api.SnippetType;
 import cucumber.api.testng.AbstractTestNGCucumberTests;
-import gherkin.ast.Feature;
 
 @CucumberOptions(
 features = "src/test/java/Features/Vings/OmanDev",
@@ -15,6 +14,6 @@ features = "src/test/java/Features/Vings/OmanDev",
         plugin =  "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
 
 )
-public class runnerFile extends AbstractTestNGCucumberTests {
+public class TestRunnerFile extends AbstractTestNGCucumberTests {
 
 }
