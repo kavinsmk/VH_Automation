@@ -1,4 +1,4 @@
-Feature: Login Vings Application
+Feature: Login Oman dev vings Application
 
   @Sanity
   Scenario: Login to the application

@@ -18,12 +18,10 @@ public class driverInstance
 {
 
     public static WebDriverWait wait;
-    public static final String path = "C:\\Users\\200174\\IdeaProjects\\Automation\\Files\\Data.properties";
+    public static final String path = "Files/Data.properties";
     public static final String CorPolicyDetails = "src/test/resources/CorporatePolicyDetails.json";
-    public String originalWindow;
-    public String MemberId;
+    public static String MemberId;
     public static String Today;
-    public String Date;
     public static String Env;
 
     public static String getEnv() {
@@ -32,37 +30,24 @@ public class driverInstance
 
     public static void setEnv(String env) throws IOException {
         //Save the Environment into properties file
-        Properties props = new Properties();
         File file = new File(path);
         Properties p1 = new Properties();
         if (file.exists()) {
             try (FileInputStream in = new FileInputStream(file)) {
-                props.load(in);
+                p1.load(in);
             }
         }
-        props.setProperty("Env", env);
+        p1.setProperty("Env", env);
         // Save the Env in file (preserving other properties)
         try (FileOutputStream out = new FileOutputStream(file)) {
-            props.store(out,"");
+            p1.store(out,"");
         }
         //Save in variable
         Env = env;
     }
 
-
-    {
-        try{
-            Properties p1 = new Properties();
-            FileInputStream fin = new FileInputStream(path);
-            p1.load(fin);
-            MemberId = p1.getProperty("Env");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-
-
+    //Load Member Id
+    static
     {
         try {
             MemberId = EnrollmentId();
@@ -70,8 +55,7 @@ public class driverInstance
             throw new RuntimeException(e);
         }
     }
-
-    private String EnrollmentId() throws IOException {
+    private static String EnrollmentId() throws IOException {
         Properties p1 = new Properties();
         FileInputStream fin = new FileInputStream(path);
         p1.load(fin);
@@ -113,7 +97,7 @@ public class driverInstance
 
     //Enter data into input field
     public static void enterData(By locator, String text) {
-        driver.findElement(locator).clear();  // Optional: Clears old value
+//        driver.findElement(locator).clear();  // Optional: Clears old value
         driver.findElement(locator).sendKeys(text);
     }
 
