@@ -27,10 +27,7 @@ public class PreauthCreation extends driverInstance {
 
     @Given("User is on Provider login screen")
     public void userIsOnProviderLoginScreen() throws InterruptedException {
-//        System.out.println("Orgin : " + driver.getWindowHandles().size());
-//        System.out.println("Before Titile : " + driver.getTitle());
 
-        String parentWindowhandler = driver.getWindowHandle();
         String subWindowHandler = null;
 
         Set<String> handles = driver.getWindowHandles();
@@ -42,7 +39,6 @@ public class PreauthCreation extends driverInstance {
         driver.switchTo().window(subWindowHandler);
         Thread.sleep(500);
         driver.manage().window().maximize();
-//        System.out.println("After Titile : " + driver.getTitle());
         JavascriptExecutor js1 = (JavascriptExecutor) driver;
         js1.executeScript("document.body.style.zoom='80%'");
 
@@ -52,7 +48,7 @@ public class PreauthCreation extends driverInstance {
 
     @Given("User clicks on Proceed")
     public void userClicksOnProceed() throws InterruptedException {
-        Thread.sleep(2000);
+        Thread.sleep(1000);
         driver.findElement(By.xpath("//button[@type='button']")).click();
     }
 
@@ -62,7 +58,7 @@ public class PreauthCreation extends driverInstance {
     }
 
     @Given("User enters the Member id")
-    public void userEntersTheMemberId() throws IOException, InterruptedException {
+    public void userEntersTheMemberId() throws InterruptedException {
         driver.findElement(By.id("enrollId")).sendKeys(MemberId);
         Thread.sleep(500);
     }
@@ -73,7 +69,7 @@ public class PreauthCreation extends driverInstance {
     }
 
     @Then("User selects the member from the list")
-    public void userSelectsTheMemberFromTheList() throws IOException, InterruptedException {
+    public void userSelectsTheMemberFromTheList() throws InterruptedException {
         Thread.sleep(1000);
         String text = "//td[normalize-space(text())=" + MemberId + "]";
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(text)));
@@ -98,9 +94,8 @@ public class PreauthCreation extends driverInstance {
     }
 
     @Then("User checks the Eligibility result")
-    public void userChecksTheEligibilityResult() throws InterruptedException {
+    public void userChecksTheEligibilityResult() {
         String result = driver.findElement(By.xpath("(//div[@id='contentArea']//strong)[1]")).getText();
-//        System.out.println(result);
         switch (result) {
             case "YES": {
                 break;
@@ -142,17 +137,14 @@ public class PreauthCreation extends driverInstance {
 
     @Given("Enter Complaints and Duration")
     public void enterComplaintsAndDuration() {
-        //commit
         driver.findElement(By.name("presentingComplaints")).sendKeys("Fever");
         driver.findElement(By.name("ailmentDurationText")).sendKeys("0");
     }
 
     @Given("Click on Add for ICD")
     public void clickOnAddForICD() throws InterruptedException {
-        WebElement element = driver.findElement(By.xpath("(//button[@name='Button'])[1]"));
         driver.findElement(By.xpath("(//button[@name='Button'])[1]")).click();
-        Thread.sleep(2000);
-//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+        Thread.sleep(500);
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//td[normalize-space(text())='Principal']")));
         }
 
@@ -177,8 +169,7 @@ public class PreauthCreation extends driverInstance {
     public void clickOnAddForActivity() throws InterruptedException {
         WebElement element = driver.findElement(By.xpath("(//button[@name='Button'])[2]"));
         element.click();
-        Thread.sleep(2000);
-//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+        Thread.sleep(500);
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//th[normalize-space(text())='Gross Price']")));
 
     }
@@ -192,7 +183,7 @@ public class PreauthCreation extends driverInstance {
     }
 
     @Then("Preauth should be created")
-    public void preauthShouldBeCreated() throws InterruptedException, IOException {
+    public void preauthShouldBeCreated() throws IOException {
          wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//strong[contains(text(),'')]")));
         String preApprovalNo = driver.findElement(By.xpath("(//td[@class='formLabel']/strong)[2]"))
                 .getText()

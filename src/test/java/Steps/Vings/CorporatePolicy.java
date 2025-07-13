@@ -70,7 +70,7 @@ public class CorporatePolicy extends driverInstance {
         Sleep(500);
         driver.findElement(By.xpath("//div[@class='d-flex flex-row']//div[1]")).click();
         Sleep(200);
-        driver.findElement(By.id("noOfEmployees")).sendKeys("10");
+        driver.findElement(By.id("noOfEmployees")).sendKeys(TestDataLoader.totalMembers);
 
     }
 
@@ -90,9 +90,13 @@ public class CorporatePolicy extends driverInstance {
     @Given("Enter Pricing Quotation No")
     public void enterPricingQuotationNo() throws InterruptedException {
         Sleep(500);
-        element = driver.findElement(By.id("pricingQuotationNo"));
+        element = driver.findElement(By.xpath("//label[@class='d-flex align-items-center gap-2']"));
+        scrollToElement(element);
+        Sleep(1000);
+//        element =
         waitForElementVisible("//input[@id='pricingQuotationNo']");
-        enterData(By.id("pricingQuotationNo"),TestDataLoader.PricingQuotationNo);
+        driver.findElement(By.id("pricingQuotationNo")).sendKeys(TestDataLoader.PricingQuotationNo);
+//        enterData(By.id("pricingQuotationNo"),);
     }
 
     @Given("Enter policy start date")
@@ -126,7 +130,7 @@ public class CorporatePolicy extends driverInstance {
         String network = TestDataLoader.networkType;
         selectByVisibleText(locator,network);
 
-        Assert.fail("Failed by Kavin !!");
+//        Assert.fail("Failed by Kavin !!");
     }
 
     @Given("Enter Basic Health premium")
@@ -141,9 +145,10 @@ public class CorporatePolicy extends driverInstance {
         driver.findElement(By.id("maxAge")).sendKeys("100");
         // Select relationship
         driver.findElement(By.id("check")).click();
+        Sleep(500);
         driver.findElement(By.xpath("//span[normalize-space(text())='Check All']")).click();
         //Sum insured limit
-        Sleep(200);
+        Sleep(400);
         driver.findElement(By.xpath("(//input[@id='premium'])[1]")).sendKeys("1000");;
         //Ip and OP premium
         driver.findElement(By.id("ipPremium")).sendKeys("100");
@@ -157,7 +162,7 @@ public class CorporatePolicy extends driverInstance {
         Sleep(400);
         driver.findElement(By.xpath("//button[contains(.,'Close')]")).click();
         Sleep(600);
-        driver.findElement(By.xpath("//button[@aria-label='close']")).click();
+//        driver.findElement(By.xpath("//button[@aria-label='close']")).click();
     }
 
     @Given("Enter Loading premium")

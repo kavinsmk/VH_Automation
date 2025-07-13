@@ -33,6 +33,7 @@ public class TestDataLoader extends driverInstance {
     public static String productName;
     public static String branch;
     public static String GroupId;
+    public static String totalMembers;
     public static String commission;
     public static String type;
     public static String networkType;
@@ -50,7 +51,7 @@ public class TestDataLoader extends driverInstance {
     static {
         try {
 
-            File jsonFile = new File("src/test/resources/CorporatePolicyDetails.json");
+            File jsonFile = new File(CorPolicyDetails);
 
             ObjectMapper mapper = new ObjectMapper();
 
@@ -59,11 +60,11 @@ public class TestDataLoader extends driverInstance {
             String print = mapper.writeValueAsString(node);
 
             JsonNode policyDetails = node.path(Env).path("policyDetails");
-//            JsonNode policyDetails = node.path("policyDetails");
 
             productName = policyDetails.path("productName").asText();
             branch = policyDetails.path("branch").asText();
             GroupId = policyDetails.path("GroupId").asText();
+            totalMembers = policyDetails.path("totalMembers").asText();
 
             commission = policyDetails.path("commission").asText();
             type = policyDetails.path("type").asText();
